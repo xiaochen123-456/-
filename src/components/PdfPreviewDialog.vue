@@ -96,8 +96,7 @@ const initPdfViewer = async () => {
   await nextTick()
 
   try {
-    console.log(props.highlightTexts);
-
+    console.log(props.highlightTexts)
     const { EventBus, PDFViewer } = await import('pdfjs-dist/web/pdf_viewer')
     eventBus = new EventBus()
     pdfViewerInstance = new PDFViewer({
@@ -106,7 +105,10 @@ const initPdfViewer = async () => {
       eventBus,
       textLayerMode: 2,
       enhanceTextSelection: true,
-      removePageBorders: true
+      removePageBorders: true,
+      useOnlyCssZoom: false,
+      maxCanvasPixels: 16777216,
+      enableWebGL: false
     })
 
     const loadingTask = pdfjsLib.getDocument({
@@ -326,13 +328,21 @@ const handleFullscreenChange = () => {
   isFullscreen.value = !!document.fullscreenElement
 }
 
+const handleResize = () => {
+  if (pdfViewerInstance && props.visible) {
+      pdfViewerInstance.update()
+  }
+}
+
 onMounted(() => {
   document.addEventListener('fullscreenchange', handleFullscreenChange)
+  window.addEventListener('resize', handleResize)
   if (props.visible) initPdfViewer()
 })
 
 onBeforeUnmount(() => {
   document.removeEventListener('fullscreenchange', handleFullscreenChange)
+  window.removeEventListener('resize', handleResize)
   destroyViewer()
 })
 
@@ -418,6 +428,21 @@ watch(
   margin: 10px auto;
   box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
   position: relative;
+}
+
+:deep(.canvasWrapper) {
+  position: relative;
+}
+
+:deep(.canvasWrapper canvas) {
+  display: block;
+  width: 100% !important;
+  height: auto !important;
+}
+
+:deep(.pageDiv) {
+  position: relative;
+  display: inline-block;
 }
 .pdf-loading,
 .pdf-error {

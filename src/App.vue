@@ -19,7 +19,7 @@ import PdfHighlighterV5 from './components/PdfPreviewDialog.vue'
 
 const dialogVisible = ref(false)
 const pdfUrl = ref('')
-const searchTexts = ref(['法律','公共'])
+const searchTexts = ref(['公司生产的产品“H-1400”作为唯一指定品牌及型号，技术参数按“H-1400”技术规格设定，具有明显倾向性。2.招标文件设置 20 分“用户反馈意见”的评审因素，A 公司作为销售代理公司，所提供的“用户反馈意见”都是建立在销售 C 公司产品的基础上取得的。而评标委员会对C 公司提供的大部分“用户反馈意见”予以否认，严重侵害 C 公司的合法权益。3.S 公司和 Q公司不具有生产招标产品的能力，A 公司、S 公司和 Q 公司涉嫌恶意串通。'])
 
 const openPdfViewer = () => {
   // 这里应该是您获取PDF文件URL的逻辑
